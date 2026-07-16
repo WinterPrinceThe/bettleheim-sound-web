@@ -72,28 +72,3 @@ if ('IntersectionObserver' in window && statNums.length) {
   statNums.forEach(el => statObserver.observe(el));
 }
 
-// ===================== Filtro de portafolio =====================
-const filterButtons = document.querySelectorAll('.filter');
-const workItems = document.querySelectorAll('.work');
-
-filterButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterButtons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filter = btn.getAttribute('data-filter');
-
-    workItems.forEach(item => {
-      const match = filter === 'all' || item.getAttribute('data-cat') === filter;
-      item.classList.toggle('hidden', !match);
-    });
-  });
-});
-
-// ===================== Botón "play" de ejemplos (placeholder) =====================
-document.querySelectorAll('.work__play').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const title = btn.closest('.work').querySelector('h3').textContent;
-    alert(`Reproduciendo ejemplo: "${title}"\n\nReemplaza esta acción con tu video/audio real (por ejemplo, incrustando un reproductor o enlazando a YouTube/Vimeo/Spotify).`);
-  });
-});
